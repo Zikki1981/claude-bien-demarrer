@@ -38,7 +38,9 @@ mettre_a_jour() {
 echo "Installation dans $cible"
 copier_si_absent "$ici/modeles/CLAUDE.md.global" "$cible/CLAUDE.md"
 copier_si_absent "$ici/modeles/skills/message-de-commit" "$cible/skills/message-de-commit"
-copier_si_absent "$ici/modeles/agents/relecteur.md" "$cible/agents/relecteur.md"
+for agent in relecteur chercheur executant; do
+  copier_si_absent "$ici/modeles/agents/$agent.md" "$cible/agents/$agent.md"
+done
 for hook in bloque-secrets garde-git garde-notes; do
   mettre_a_jour "$ici/modeles/hooks/$hook.sh" "$cible/hooks/$hook.sh"
   chmod +x "$cible/hooks/$hook.sh"

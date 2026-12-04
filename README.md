@@ -23,6 +23,7 @@ demandant ton accord à chaque étape.
 | 6 | [Permissions et hooks](docs/06-permissions-et-hooks.md) | Ce que Claude a le droit de faire seul |
 | 7 | [Méthode de travail](docs/07-methode.md) | Plan avant code, petits pas, vérifier |
 | 8 | [Leçons apprises à la dure](docs/08-lecons.md) | Les erreurs qui coûtent des semaines, pour ne pas les refaire |
+| 9 | [Déléguer au bon modèle](docs/09-deleguer.md) | Opus, Sonnet ou Haiku, quel effort, et comment briefer un sous-agent |
 
 Compte une heure pour tout lire. Les guides 2, 4 et 8 sont les plus importants.
 
@@ -37,8 +38,8 @@ cd claude-bien-demarrer && ./installer.sh
 ```
 
 Le script copie dans `~/.claude/` le CLAUDE.md global, trois hooks de protection, le mod
-masque-secrets, deux skills et un agent relecteur. Il n'écrase jamais tes fichiers personnels
-(CLAUDE.md, skill et agent d'exemple). Les fichiers propres au kit (hooks, mod, skill de mise à jour)
+masque-secrets, deux skills et trois agents (relecteur, chercheur, exécutant). Il n'écrase jamais tes fichiers personnels
+(CLAUDE.md, skill et agents d'exemple). Les fichiers propres au kit (hooks, mod, skill de mise à jour)
 sont mis à jour à chaque lancement ; si tu les avais modifiés, l'ancienne version est gardée à côté.
 Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
 
@@ -67,6 +68,8 @@ modeles/
   skills/message-de-commit/ un skill complet, à lire comme exemple
   skills/mettre-a-jour-claude-md/  fusionne les règles du kit dans ton CLAUDE.md
   agents/relecteur.md       un sous-agent qui relit ton code
+  agents/chercheur.md       un sous-agent Haiku qui cherche sans rien modifier
+  agents/executant.md       un sous-agent Sonnet qui applique un plan précis
   gitignore                 base de .gitignore qui exclut les secrets
   .env.example              modèle de fichier d'environnement, sans valeurs
   pre-commit-config.yaml    gitleaks avant chaque commit

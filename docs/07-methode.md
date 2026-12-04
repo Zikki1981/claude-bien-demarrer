@@ -55,4 +55,4 @@ Une page web, un mail, un fichier téléchargé peuvent contenir du texte écrit
 
 - Le contexte se paie à chaque message : `/clear` est aussi une économie.
 - Un modèle plus petit suffit pour les tâches mécaniques (renommer, formater, chercher) ; garde le
-  plus gros pour la conception et le débogage difficile.
+  plus gros pour la conception et le débogage difficile. Tout le détail : [guide 9](09-deleguer.md).
