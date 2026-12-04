@@ -36,10 +36,10 @@ git clone https://github.com/Zikki1981/claude-bien-demarrer.git
 cd claude-bien-demarrer && ./installer.sh
 ```
 
-Le script copie dans `~/.claude/` le CLAUDE.md global, le hook anti-secrets, deux skills et un
-agent relecteur. Il n'écrase jamais tes fichiers personnels (CLAUDE.md, skill et agent d'exemple).
-Les fichiers propres au kit (hook, skill de mise à jour) sont mis à jour à chaque lancement ; si tu
-les avais modifiés, l'ancienne version est gardée à côté.
+Le script copie dans `~/.claude/` le CLAUDE.md global, trois hooks de protection, le mod
+masque-secrets, deux skills et un agent relecteur. Il n'écrase jamais tes fichiers personnels
+(CLAUDE.md, skill et agent d'exemple). Les fichiers propres au kit (hooks, mod, skill de mise à jour)
+sont mis à jour à chaque lancement ; si tu les avais modifiés, l'ancienne version est gardée à côté.
 Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
 
 ## Tu as déjà un CLAUDE.md ?
@@ -59,8 +59,10 @@ docs/                       les guides
 modeles/
   CLAUDE.md.global          consignes valables pour tous tes projets (~/.claude/CLAUDE.md)
   CLAUDE.md.projet          à mettre à la racine d'un projet
-  settings.json             permissions et hook conseillés
+  settings.json             permissions et hooks conseillés
   hooks/bloque-secrets.sh   empêche Claude de lire ou d'écrire un secret
+  hooks/garde-git.sh        dépôts privés par défaut, confirmation avant une commande git destructrice
+  hooks/garde-notes.sh      les notes de travail de Claude restent hors des dépôts
   skills/_squelette/        point de départ pour un nouveau skill
   skills/message-de-commit/ un skill complet, à lire comme exemple
   skills/mettre-a-jour-claude-md/  fusionne les règles du kit dans ton CLAUDE.md
@@ -69,8 +71,9 @@ modeles/
   .env.example              modèle de fichier d'environnement, sans valeurs
   pre-commit-config.yaml    gitleaks avant chaque commit
   github/workflows/         gitleaks en CI sur GitHub
+mods/masque-secrets/        (app de bureau) masque les secrets dans tout ce que Claude lit
 installer.sh
-tests/                      test du hook anti-secrets et de la synchro des règles
+tests/                      tests des hooks et de la synchro des règles
 ```
 
 ## Les 6 règles à retenir

@@ -38,7 +38,11 @@ Règles pour toute l'installation :
 5. Permissions et hook : si ~/.claude/settings.json n'existe pas, propose de copier
    modeles/settings.json. S'il existe, fusionne-y modeles/settings.json sans rien retirer de mes
    réglages, montre-moi le diff et attends mon accord avant d'écrire.
-6. Vérifie le hook installé : ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
+6. Vérifie les hooks installés : ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
+   puis ./tests/test-gardes.sh ~/.claude/hooks
+   Si j'utilise l'app de bureau Claude, propose d'activer le mod masque-secrets comme l'explique
+   docs/06-permissions-et-hooks.md : montre-moi le changement de ~/.claude/settings.json et
+   attends mon accord.
 7. CLAUDE.md : si j'avais déjà un ~/.claude/CLAUDE.md, utilise le skill mettre-a-jour-claude-md pour
    y ajouter les règles du kit. Sinon, montre-moi celui installé et propose d'adapter la langue et
    mes préférences.
@@ -49,12 +53,12 @@ Règles pour toute l'installation :
 9. Rappelle-moi d'activer la protection contre l'envoi de secrets sur GitHub (je le fais moi-même) :
    https://github.com/settings/security_analysis , option "Push protection for yourself".
 10. Termine par un bilan : ce qui est installé, ce qui a été vérifié, ce qui reste à faire de mon
-    côté, et dis-moi de relancer Claude Code pour que le hook soit pris en compte.
+    côté, et dis-moi de relancer Claude Code pour que les hooks et le mod soient pris en compte.
 ```
 
 ## Ensuite
 
-- Relance Claude Code. Tape `/hooks` pour voir le hook `bloque-secrets` actif.
+- Relance Claude Code. Tape `/hooks` pour voir les hooks `bloque-secrets`, `garde-git` et `garde-notes` actifs.
 - Lis au moins les guides [2](docs/02-memoire.md), [4](docs/04-secrets.md) et [8](docs/08-lecons.md).
 - Pour chaque nouveau projet, demande à Claude :
 

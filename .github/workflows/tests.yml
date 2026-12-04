@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Hooks
+        run: ./tests/test-gardes.sh
       - name: Hook anti-secrets
         run: ./tests/test-bloque-secrets.sh
       - name: Règles du skill synchronisées

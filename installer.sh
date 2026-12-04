@@ -39,19 +39,28 @@ echo "Installation dans $cible"
 copier_si_absent "$ici/modeles/CLAUDE.md.global" "$cible/CLAUDE.md"
 copier_si_absent "$ici/modeles/skills/message-de-commit" "$cible/skills/message-de-commit"
 copier_si_absent "$ici/modeles/agents/relecteur.md" "$cible/agents/relecteur.md"
-mettre_a_jour "$ici/modeles/hooks/bloque-secrets.sh" "$cible/hooks/bloque-secrets.sh"
-chmod +x "$cible/hooks/bloque-secrets.sh"
+for hook in bloque-secrets garde-git garde-notes; do
+  mettre_a_jour "$ici/modeles/hooks/$hook.sh" "$cible/hooks/$hook.sh"
+  chmod +x "$cible/hooks/$hook.sh"
+done
 mettre_a_jour "$ici/modeles/skills/mettre-a-jour-claude-md" "$cible/skills/mettre-a-jour-claude-md"
+mettre_a_jour "$ici/mods/masque-secrets" "$cible/mods/masque-secrets"
 
 command -v jq >/dev/null 2>&1 || echo "Attention : jq est absent, le hook en a besoin (brew install jq)."
 command -v gitleaks >/dev/null 2>&1 || echo "Conseil : installe gitleaks (brew install gitleaks)."
 
-cat <<'FIN'
+cat <<FIN
 
 Reste à faire :
   1. Si tu avais déjà un ~/.claude/CLAUDE.md, lance claude et demande :
      "mets à jour mon CLAUDE.md avec les règles du kit". Sinon, relis celui installé.
-  2. Activer les permissions et le hook : voir docs/06-permissions-et-hooks.md
+  2. Activer les permissions et les hooks : voir docs/06-permissions-et-hooks.md
      (settings.json n'est pas copié automatiquement pour ne rien écraser).
-  3. Vérifier le hook installé : ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
+  3. Activer le mod masque-secrets (app de bureau) : dans ~/.claude/settings.json, section "env",
+     ajouter ce chemin à CLAUDE_CODE_PLUGIN_DIRS (séparateur ":" s'il y en a déjà) :
+       $cible/mods/masque-secrets
+  4. Vérifier les hooks installés :
+       ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
+       ./tests/test-gardes.sh ~/.claude/hooks
+  5. Relancer Claude Code.
 FIN

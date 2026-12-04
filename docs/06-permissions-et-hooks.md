@@ -93,6 +93,44 @@ Pour vérifier que le hook installé marche :
 ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
 ```
 
+### Les deux autres hooks du kit
+
+- [garde-git.sh](../modeles/hooks/garde-git.sh) : refuse `gh repo create` sans `--private` et tout
+  passage d'un dépôt en public (c'est à toi de le faire, après un scan gitleaks). Te demande
+  confirmation avant une commande git qui détruit du travail : push forcé, `reset --hard`,
+  `clean -f`, `restore .`, `branch -D`, `stash drop`, `rebase`.
+- [garde-notes.sh](../modeles/hooks/garde-notes.sh) : refuse qu'une note de travail de Claude
+  (`HANDOFF*`, `PLAN*`, `RUNBOOK*`, `tasks/todo.md`...) soit écrite dans un dépôt git. Elle va dans
+  `~/notes/<projet>/`.
+
+Ils sont déclarés dans le même [settings.json](../modeles/settings.json). Test :
+
+```bash
+./tests/test-gardes.sh ~/.claude/hooks
+```
+
+## Le mod masque-secrets (app de bureau)
+
+Un hook peut refuser une action, mais il ne peut pas modifier ce que Claude lit. Le mod
+[masque-secrets](../mods/masque-secrets) le peut : dans **tout résultat d'outil** (sortie d'une
+commande, fichier lu, réponse d'un service), il remplace jetons, clés et mots de passe par un
+masque avant que Claude ne les voie et avant qu'ils ne soient enregistrés dans l'historique.
+Il refuse aussi d'écrire un secret dans un CLAUDE.md, un skill ou la mémoire, et de réécrire un
+fichier avec le masque à la place du vrai secret.
+
+Les mods sont une fonction de l'app de bureau Claude. `./installer.sh` copie le mod dans
+`~/.claude/mods/masque-secrets` ; pour l'activer, ajoute ce chemin (complet, sans `~`) à la
+variable `CLAUDE_CODE_PLUGIN_DIRS` de la section `env` de `~/.claude/settings.json` :
+
+```json
+"env": {
+  "CLAUDE_CODE_PLUGIN_DIRS": "/Users/<toi>/.claude/mods/masque-secrets"
+}
+```
+
+Puis relance l'app. Quand il masque quelque chose, une notification "un secret a été masqué"
+s'affiche.
+
 ### D'autres hooks utiles
 
 - Formater le code après chaque modification (`PostToolUse` sur `Edit|Write`, qui lance prettier ou black).

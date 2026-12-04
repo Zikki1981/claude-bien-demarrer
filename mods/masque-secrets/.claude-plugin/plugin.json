@@ -1,0 +1,1 @@
+{ "name": "masque-secrets", "version": "0.1.0", "description": "Masque jetons, clés et mots de passe dans tout résultat d'outil avant que le modèle le lise ou qu'il s'affiche" }

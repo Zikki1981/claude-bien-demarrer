@@ -57,6 +57,10 @@ verifier 2 "notebook avec une clé"    "$(jq -cn --arg c "k='$fausse_cle_aws'" '
 verifier 2 "écrire une clé privée"    "$(jq -cn --arg c "$fausse_cle_privee" '{tool_name:"Write",tool_input:{file_path:"/p/k.txt",content:$c}}')"
 verifier 2 "URL avec mot de passe"    "$(jq -cn --arg c "DB='$fausse_url'" '{tool_name:"Write",tool_input:{file_path:"/p/db.py",content:$c}}')"
 
+verifier 2 "mot de passe dans CLAUDE.md" "$(jq -cn '{tool_name:"Edit",tool_input:{file_path:"/Users/moi/.claude/CLAUDE.md",old_string:"x",new_string:"Le mot de passe du NAS est `Soleil2024!`"}}')"
+verifier 2 "password= dans un skill"  "$(jq -cn '{tool_name:"Write",tool_input:{file_path:"/Users/moi/.claude/skills/nas/SKILL.md",content:"password=Soleil2024xyz"}}')"
+verifier 2 "Bearer dans la mémoire"   "$(jq -cn '{tool_name:"Write",tool_input:{file_path:"/Users/moi/.claude/projects/p/memory/api.md",content:"curl -H \"Authorization: Bearer abcdefghijklmnopqrstu\""}}')"
+
 echo "Doit laisser passer :"
 verifier 0 "lire .env.example"        '{"tool_name":"Read","tool_input":{"file_path":"/p/.env.example"}}'
 verifier 0 "lire .env.local.example"  '{"tool_name":"Read","tool_input":{"file_path":"/p/.env.local.example"}}'
@@ -74,6 +78,10 @@ verifier 0 "known_hosts"              "$(bash_cmd 'ssh-keyscan github.com >> ~/.
 verifier 0 "env pour lancer"          "$(bash_cmd 'env NODE_ENV=test npm test')"
 verifier 0 "process.env dans le code" '{"tool_name":"Write","tool_input":{"file_path":"/p/a.js","content":"const k = process.env.API_KEY"}}'
 verifier 0 "URL sans mot de passe"    '{"tool_name":"Write","tool_input":{"file_path":"/p/a.js","content":"fetch(\"https://api.exemple.org/v1\")"}}'
+verifier 0 "règles du kit dans CLAUDE.md" "$(jq -cn --rawfile c "$(dirname "$0")/../modeles/CLAUDE.md.global" '{tool_name:"Write",tool_input:{file_path:"/Users/moi/.claude/CLAUDE.md",content:$c}}')"
+verifier 0 "skills du kit"            "$(jq -cn --rawfile c "$(dirname "$0")/../modeles/skills/mettre-a-jour-claude-md/SKILL.md" '{tool_name:"Write",tool_input:{file_path:"/Users/moi/.claude/skills/m/SKILL.md",content:$c}}')"
+verifier 0 "nom de variable en note"  "$(jq -cn '{tool_name:"Write",tool_input:{file_path:"/Users/moi/.claude/CLAUDE.md",content:"Le mot de passe est dans la variable `$NAS_PASSWORD` (password=${NAS_PASSWORD})."}}')"
+verifier 0 "password= dans du code"   "$(jq -cn '{tool_name:"Write",tool_input:{file_path:"/p/test_login.py",content:"password=motdepassedetest"}}')"
 verifier 0 "outil non concerné"       '{"tool_name":"Glob","tool_input":{"pattern":"**/*.js"}}'
 
 echo

@@ -40,9 +40,19 @@ est_fichier_sensible() {
 # Motifs de secrets connus dans un texte à écrire.
 MOTIFS='(sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{32,}|[sr]k_live_[0-9A-Za-z]{20,}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|xox[abposr]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|AIza[0-9A-Za-z_-]{35}|[a-z+]+://[^/[:space:]:@]+:[^/[:space:]@]{8,}@)'
 
+# Notes durables relues par Claude à chaque session : là, même un mot de passe "de démo" est refusé.
+NOTES_DURABLES='/\.claude/(skills|agents|projects/[^/]+/memory)/|CLAUDE[^/]*\.md$'
+MOTIFS_NOTES='((mdp|mot de passe|password|passwd|pwd|passphrase|secret|token|api[_-]?key)[^`"'"'"']{0,40}[`"'"'"'][^`"'"'"'[:space:]$]{6,}[`"'"'"']|(password|passwd|pwd|secret|token|api[_-]?key)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[^[:space:]"'"'"'$<{]{8,}|Bearer[[:space:]]+[A-Za-z0-9._~+/=-]{16,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})'
+
 verifier_texte() {
   if grep -Eq -- "$MOTIFS" <<<"$1"; then
     bloquer "le texte contient ce qui ressemble à une clé, un jeton ou un mot de passe."
+  fi
+}
+
+verifier_note() {
+  if grep -Eqi -- "$MOTIFS_NOTES" <<<"$1"; then
+    bloquer "ce texte écrit un mot de passe ou un jeton dans un CLAUDE.md, un skill, un agent ou la mémoire. Écris seulement où le trouver (nom de variable, entrée du gestionnaire de mots de passe)."
   fi
 }
 
@@ -54,8 +64,10 @@ case "$outil" in
     fi
     case "$outil" in
       Edit|MultiEdit|Write|NotebookEdit)
-        verifier_texte "$(jq -r '[.tool_input.content, .tool_input.new_string, .tool_input.new_source,
-                                  (.tool_input.edits // [] | .[].new_string)] | map(select(. != null)) | join("\n")' <<<"$entree")"
+        texte=$(jq -r '[.tool_input.content, .tool_input.new_string, .tool_input.new_source,
+                        (.tool_input.edits // [] | .[].new_string)] | map(select(. != null)) | join("\n")' <<<"$entree")
+        verifier_texte "$texte"
+        if grep -Eq -- "$NOTES_DURABLES" <<<"$chemin"; then verifier_note "$texte"; fi
         ;;
     esac
     ;;
