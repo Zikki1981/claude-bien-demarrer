@@ -47,8 +47,8 @@ trouve. Ne le lance donc pas dans ton dossier personnel entier : toujours dans u
 
 ## Bien formuler une demande
 
-- Dis **quoi** et **pourquoi**, pas seulement quoi : « ajoute un cache sur cette fonction, elle est
-  appelée 200 fois par page ».
-- Donne **le critère de réussite** : « les tests passent », « la page charge en moins d'une seconde ».
+- Dis **quoi** et **pourquoi**, pas seulement quoi : "ajoute un cache sur cette fonction, elle est
+  appelée 200 fois par page".
+- Donne **le critère de réussite** : "les tests passent", "la page charge en moins d'une seconde".
 - Montre **où regarder** : nom de fichier, message d'erreur complet, capture d'écran.
 - Une demande à la fois. Trois sujets dans un message donnent trois travaux à moitié faits.

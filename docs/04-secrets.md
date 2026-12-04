@@ -16,7 +16,7 @@ ne suffit pas : l'historique, les copies et les caches l'ont déjà.
 4. **Claude n'a pas besoin de lire la valeur.** Il a besoin du **nom** de la variable. Le
    programme lit la valeur au moment de s'exécuter.
 5. **Un contrôle automatique** (gitleaks) refuse tout commit qui contient un secret.
-6. **En cas de doute, on révoque.** Une clé qui a fui se remplace, elle ne se « nettoie » pas.
+6. **En cas de doute, on révoque.** Une clé qui a fui se remplace, elle ne se "nettoie" pas.
 
 ## Mise en place dans un projet
 

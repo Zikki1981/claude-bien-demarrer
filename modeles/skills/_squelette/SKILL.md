@@ -1,7 +1,7 @@
 ---
 name: nom-du-skill
 description: <Ce que fait le skill, en une phrase.> Utiliser quand l'utilisateur <demande X, parle de Y,
-  dit « Z »>. <Mots-clés qu'il emploie vraiment.>
+  dit "Z">. <Mots-clés qu'il emploie vraiment.>
 ---
 
 # <Titre du skill>
@@ -20,7 +20,7 @@ Aucun secret ici : nomme la variable d'environnement, jamais sa valeur.
 ## Étapes
 
 1. <Action précise, à l'impératif.>
-2. <Action suivante. Si une étape est mécanique : « Exécuter `scripts/<script>` ».>
+2. <Action suivante. Si une étape est mécanique : "Exécuter `scripts/<script>`".>
 3. <Vérification : comment savoir que c'est réussi.>
 
 ## Résultat attendu

@@ -19,7 +19,7 @@ Puis installe gitleaks comme décrit au [guide 4](04-secrets.md) **avant le prem
 
 - **Commite avant de lancer Claude sur une tâche.** Tu repars d'un état propre, et `git diff` montre
   exactement ce qu'il a changé.
-- **Relis le diff** avant chaque commit. Demande à Claude « explique-moi ce diff » si besoin.
+- **Relis le diff** avant chaque commit. Demande à Claude "explique-moi ce diff" si besoin.
 - **Une branche par sujet** : `git switch -c ajout-recherche`. `main` reste toujours fonctionnel.
 - **Des petits commits** qui font une chose chacun. Le skill
   [message-de-commit](../modeles/skills/message-de-commit/SKILL.md) écrit les messages pour toi.
@@ -82,6 +82,6 @@ raisonnables :
 
 ## Protéger `main` (optionnel, utile à plusieurs)
 
-Dans GitHub : Settings > Branches > Add rule sur `main`, cocher « Require a pull request before
-merging » et « Require status checks » avec le job gitleaks. Plus personne ne pousse directement sur
+Dans GitHub : Settings > Branches > Add rule sur `main`, cocher "Require a pull request before
+merging" et "Require status checks" avec le job gitleaks. Plus personne ne pousse directement sur
 `main`, Claude compris.

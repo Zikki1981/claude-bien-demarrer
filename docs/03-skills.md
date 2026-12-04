@@ -52,19 +52,19 @@ Claude ne lit que `name` et `description` de tous les skills pour décider leque
 description vague, et le skill ne se déclenche jamais.
 
 - Dis **ce qu'il fait** et **quand l'utiliser**.
-- Mets les mots que tu emploies vraiment : « commit », « release », « facture », « déploie ».
+- Mets les mots que tu emploies vraiment : "commit", "release", "facture", "déploie".
 - Mauvais : `description: Aide pour git.`
 - Bon : `description: Rédige un message de commit... Utiliser quand l'utilisateur demande de commiter...`
 
 ### 2. Un skill, un métier
 
-« message-de-commit » et « préparer-une-release » sont deux skills. Un skill fourre-tout se
+"message-de-commit" et "préparer-une-release" sont deux skills. Un skill fourre-tout se
 déclenche n'importe quand et dit tout à moitié.
 
 ### 3. Court, et le détail à côté
 
 Garde `SKILL.md` sous 500 lignes. Le reste va dans `references/` avec une phrase qui dit quand le
-lire : « pour les cas de fusion, lire `references/fusions.md` ». Claude ne charge ces fichiers que
+lire : "pour les cas de fusion, lire `references/fusions.md`". Claude ne charge ces fichiers que
 s'il en a besoin.
 
 ### 4. Des étapes, pas de la prose
@@ -79,8 +79,8 @@ Claude de l'exécuter. C'est plus fiable et moins coûteux que de lui faire ré�
 
 ### 6. Aucun secret dans un skill
 
-Un skill se partage, se commite, se copie. Il dit **où** trouver le secret (« la clé est dans la
-variable `STRIPE_KEY` »), jamais sa valeur.
+Un skill se partage, se commite, se copie. Il dit **où** trouver le secret ("la clé est dans la
+variable `STRIPE_KEY`"), jamais sa valeur.
 
 ### 7. Limiter les outils si utile
 
@@ -96,7 +96,7 @@ pour un skill de lecture seule.
 
 ## Se faire aider
 
-Demande simplement à Claude : « aide-moi à créer un skill qui fait X ». Il existe aussi un skill
+Demande simplement à Claude : "aide-moi à créer un skill qui fait X". Il existe aussi un skill
 officiel `skill-creator` qui guide la création pas à pas.
 
 ## Aller plus loin

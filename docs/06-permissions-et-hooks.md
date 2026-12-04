@@ -14,7 +14,7 @@ Trois listes :
 
 - `allow` : Claude le fait sans demander (commandes de lecture, tests).
 - `ask` : Claude demande toujours (push, suppression).
-- `deny` : interdit, même si tu cliques « autoriser » par erreur ailleurs. `deny` l'emporte sur le reste.
+- `deny` : interdit, même si tu cliques "autoriser" par erreur ailleurs. `deny` l'emporte sur le reste.
 
 Exemple commenté : [modeles/settings.json](../modeles/settings.json).
 
@@ -26,8 +26,8 @@ Si tu n'as pas encore de `~/.claude/settings.json` :
 cp modeles/settings.json ~/.claude/settings.json
 ```
 
-Si tu en as déjà un, ne l'écrase pas : demande à Claude « fusionne modeles/settings.json dans mon
-~/.claude/settings.json sans rien perdre », puis relis le résultat.
+Si tu en as déjà un, ne l'écrase pas : demande à Claude "fusionne modeles/settings.json dans mon
+~/.claude/settings.json sans rien perdre", puis relis le résultat.
 
 ### Principe
 

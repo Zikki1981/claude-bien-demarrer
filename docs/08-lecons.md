@@ -5,7 +5,7 @@ Chaque leçon vient d'un vrai incident.
 
 ## Secrets
 
-**Un vieux commit suffit.** Un mot de passe commité un jour « juste pour tester », puis supprimé au
+**Un vieux commit suffit.** Un mot de passe commité un jour "juste pour tester", puis supprimé au
 commit suivant, est resté lisible dans l'historique d'un dépôt. Des mois plus tard, il a servi à
 entrer sur des machines. Ce mot de passe était réutilisé ailleurs.
 - gitleaks dès le premier commit, et un scan de tout l'historique avant de rendre un dépôt public.
@@ -17,12 +17,12 @@ noms de clients, parfois des accès. Range-les hors du dépôt (par exemple `~/n
 dis-le dans ton CLAUDE.md global. Le modèle fourni le fait.
 
 **Un récit d'incident n'a rien à faire dans un dépôt.** Commit, pull request, commentaire de code :
-on y écrit la règle (« les clés expirent après 90 jours »), pas l'histoire (« le serveur X a été
-compromis par... »). Le dépôt sera peut-être public un jour.
+on y écrit la règle ("les clés expirent après 90 jours"), pas l'histoire ("le serveur X a été
+compromis par..."). Le dépôt sera peut-être public un jour.
 
 ## Faire confiance, vérifier
 
-**« C'est fait » ne veut pas dire « ça marche ».** Claude, ou un sous-agent, rapporte un succès avec
+**"C'est fait" ne veut pas dire "ça marche".** Claude, ou un sous-agent, rapporte un succès avec
 la même assurance qu'un échec. Relis toi-même ce qu'un agent a produit avant de le présenter ou
 de le déployer. Demande la sortie réelle des commandes, pas un résumé.
 
@@ -34,8 +34,8 @@ valeur attendue vient d'ailleurs : un exemple calculé à la main, la spécifica
 Si ton projet a une interface, teste-la à la taille d'un téléphone (390 px de large) et d'une
 tablette, pas seulement sur ton grand écran.
 
-**Les options automatiques ne font pas toujours ce que leur nom dit.** Une option « fusion
-automatique quand les contrôles sont verts » a fusionné immédiatement, contrôles en cours. Avant
+**Les options automatiques ne font pas toujours ce que leur nom dit.** Une option "fusion
+automatique quand les contrôles sont verts" a fusionné immédiatement, contrôles en cours. Avant
 de confier une action irréversible à un automatisme, vérifie son comportement réel sur un cas sans
 enjeu.
 
@@ -45,7 +45,7 @@ enjeu.
 langue, ce sont des centaines de chaînes à reprendre une par une. Dès la première ligne, passe les
 textes affichés par une fonction de traduction, même avec une seule langue.
 
-**Les formulaires de connexion « maison ».** Un login construit en JavaScript sans vrai `<form>`
+**Les formulaires de connexion "maison".** Un login construit en JavaScript sans vrai `<form>`
 casse les gestionnaires de mots de passe, et pousse les utilisateurs vers des mots de passe faibles.
 Utilise un `<form method="post">` standard, des champs nommés, `autocomplete="username"` et
 `autocomplete="current-password"`, et place le formulaire dans un `<main>` plutôt que directement
