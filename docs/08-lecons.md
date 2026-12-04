@@ -1,13 +1,12 @@
 # 8. Leçons apprises à la dure
 
 Ce que des mois d'usage quotidien ont appris, pour que tu n'aies pas à le payer toi-même.
-Chaque leçon vient d'un vrai incident.
 
 ## Secrets
 
-**Un vieux commit suffit.** Un mot de passe commité un jour "juste pour tester", puis supprimé au
-commit suivant, est resté lisible dans l'historique d'un dépôt. Des mois plus tard, il a servi à
-entrer sur des machines. Ce mot de passe était réutilisé ailleurs.
+**Un vieux commit suffit.** Un secret commité "juste pour tester" puis supprimé au commit suivant
+reste lisible dans l'historique, pour toujours et pour tous ceux qui ont accès au dépôt. Et un mot
+de passe réutilisé ouvre toutes les portes où il sert.
 - gitleaks dès le premier commit, et un scan de tout l'historique avant de rendre un dépôt public.
 - Un mot de passe différent par service. Un gestionnaire de mots de passe rend ça facile.
 

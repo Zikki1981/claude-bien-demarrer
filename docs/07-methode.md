@@ -25,7 +25,10 @@ Et vérifie toi-même ce qui compte.
 ## Quand ça part de travers
 
 - Il tourne en rond sur un bug : `Échap`, `/clear`, et repose le problème avec ce que tu as appris.
-- Il a fait trop de changements : `git restore .` et redemande plus petit.
+- Il a fait trop de changements : regarde `git status`. Si tu avais commité avant de commencer, tout
+  ce qui est modifié vient de lui : `git restore .` annule ses modifications (sans retour possible),
+  `git clean -nd` liste les fichiers qu'il a créés, `git clean -fd` les supprime. Si tu avais aussi
+  des modifications à toi non commitées, mets-les de côté d'abord (`git stash`). Redemande plus petit.
 - Il ignore une consigne : est-elle écrite dans CLAUDE.md ? Est-elle courte et claire ? Si elle est
   critique, transforme-la en hook ou en permission `deny`.
 

@@ -82,11 +82,6 @@ Claude de l'exécuter. C'est plus fiable et moins coûteux que de lui faire ré�
 Un skill se partage, se commite, se copie. Il dit **où** trouver le secret ("la clé est dans la
 variable `STRIPE_KEY`"), jamais sa valeur.
 
-### 7. Limiter les outils si utile
-
-Le champ optionnel `allowed-tools` restreint ce que Claude peut faire pendant le skill. Pratique
-pour un skill de lecture seule.
-
 ## Tester un skill
 
 1. Ouvre une nouvelle conversation (`/clear`).
@@ -96,8 +91,9 @@ pour un skill de lecture seule.
 
 ## Se faire aider
 
-Demande simplement à Claude : "aide-moi à créer un skill qui fait X". Il existe aussi un skill
-officiel `skill-creator` qui guide la création pas à pas.
+Demande simplement à Claude : "aide-moi à créer un skill qui fait X". Anthropic publie aussi
+un skill `skill-creator` qui guide la création pas à pas ; il n'est pas inclus d'office dans Claude
+Code, il faut l'installer (https://github.com/anthropics/skills).
 
 ## Aller plus loin
 

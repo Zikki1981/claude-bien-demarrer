@@ -20,7 +20,6 @@ Claude lit automatiquement ces fichiers au démarrage, du plus général au plus
 |---|---|---|
 | `~/.claude/CLAUDE.md` | Tous tes projets (tes préférences) | Non |
 | `<projet>/CLAUDE.md` | Ce projet, partagé avec l'équipe | Oui |
-| `<projet>/CLAUDE.local.md` | Ce projet, pour toi seul | Non (à ignorer) |
 | `<projet>/<sous-dossier>/CLAUDE.md` | Lu quand Claude travaille dans ce dossier | Oui |
 
 Modèles prêts à copier : [CLAUDE.md.global](../modeles/CLAUDE.md.global) et

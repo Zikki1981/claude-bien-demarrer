@@ -5,6 +5,12 @@ et des garde-fous pour ne jamais laisser fuir un mot de passe ou une clé d'API.
 
 Pas une usine à gaz : de quoi travailler proprement sur des projets perso ou de petite équipe.
 
+## Installation en une fois
+
+Le plus simple : colle le prompt de [INSTALLATION-AVEC-CLAUDE.md](INSTALLATION-AVEC-CLAUDE.md) dans
+Claude Code. Il installe le kit, configure les garde-fous et vérifie tes dépôts GitHub en te
+demandant ton accord à chaque étape.
+
 ## Par où commencer
 
 | Ordre | Guide | Ce que tu y apprends |
@@ -20,7 +26,7 @@ Pas une usine à gaz : de quoi travailler proprement sur des projets perso ou de
 
 Compte une heure pour tout lire. Les guides 2, 4 et 8 sont les plus importants.
 
-## Installation des modèles
+## Installation à la main
 
 ```bash
 git clone https://github.com/Zikki1981/claude-bien-demarrer.git
@@ -30,8 +36,10 @@ git clone https://github.com/Zikki1981/claude-bien-demarrer.git
 cd claude-bien-demarrer && ./installer.sh
 ```
 
-Le script copie dans `~/.claude/` le CLAUDE.md global, le hook anti-secrets, un skill d'exemple et un
-agent relecteur. Il n'écrase jamais un fichier existant : s'il en trouve un, il le signale et passe.
+Le script copie dans `~/.claude/` le CLAUDE.md global, le hook anti-secrets, deux skills et un
+agent relecteur. Il n'écrase jamais tes fichiers personnels (CLAUDE.md, skill et agent d'exemple).
+Les fichiers propres au kit (hook, skill de mise à jour) sont mis à jour à chaque lancement ; si tu
+les avais modifiés, l'ancienne version est gardée à côté.
 Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
 
 ## Tu as déjà un CLAUDE.md ?
@@ -65,13 +73,15 @@ installer.sh
 tests/                      test du hook anti-secrets et de la synchro des règles
 ```
 
-## Les 5 règles à retenir
+## Les 6 règles à retenir
 
-1. **Un secret ne s'écrit jamais dans le chat**, ni dans le code, ni dans CLAUDE.md, ni dans un skill.
-2. **Demande un plan avant le code** dès que la tâche touche plus d'un fichier.
-3. **Relis le diff** avant chaque commit. Claude se trompe avec assurance.
-4. **Une tâche, une conversation.** `/clear` entre deux sujets.
-5. **Ce que Claude doit retenir s'écrit dans CLAUDE.md**, pas dans la conversation.
+1. **Tout dépôt GitHub est privé par défaut.** Le rendre public est une décision à part, prise
+   après un scan gitleaks de tout l'historique, jamais une option laissée par défaut.
+2. **Un secret ne s'écrit jamais dans le chat**, ni dans le code, ni dans CLAUDE.md, ni dans un skill.
+3. **Demande un plan avant le code** dès que la tâche touche plus d'un fichier.
+4. **Relis le diff** avant chaque commit. Claude se trompe avec assurance.
+5. **Une tâche, une conversation.** `/clear` entre deux sujets.
+6. **Ce que Claude doit retenir s'écrit dans CLAUDE.md**, pas dans la conversation.
 
 ## Documentation officielle
 

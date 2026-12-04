@@ -47,9 +47,13 @@ Deux couches, parce qu'une seule finit toujours par avoir un trou :
 
 - **Les permissions** (`deny`) dans `settings.json` interdisent l'outil de lecture sur `.env`,
   `~/.ssh`, etc. Voir [modeles/settings.json](../modeles/settings.json).
-- **Le hook** [bloque-secrets.sh](../modeles/hooks/bloque-secrets.sh) rattrape ce que les
-  permissions laissent passer : un `cat .env` dans une commande shell, ou une clé que Claude
-  s'apprêterait à écrire dans un fichier.
+- **Le hook** [bloque-secrets.sh](../modeles/hooks/bloque-secrets.sh) rattrape une partie de ce
+  que les permissions laissent passer : un `cat .env` dans une commande shell, ou une clé que Claude
+  s'apprêterait à écrire dans un fichier. C'est un ralentisseur contre les erreurs, pas une
+  barrière : une commande déguisée peut passer.
+
+Aucune de ces couches n'est étanche. La meilleure protection reste de ne pas avoir le secret dans le
+projet du tout : voir le gestionnaire de secrets plus bas.
 
 Installation : [guide 6](06-permissions-et-hooks.md).
 
@@ -114,8 +118,9 @@ souvent un jeton.
 
 - Dans un fichier `.mcp.json` partagé, référence une variable : `"GITHUB_TOKEN": "${GITHUB_TOKEN}"`.
   Jamais la valeur.
-- Une commande `claude mcp add ... --env CLE=valeur` écrit la valeur en clair dans ta configuration
-  locale (`~/.claude.json`). Acceptable sur ta machine, jamais dans un dépôt.
+- Une commande `claude mcp add ... --env CLE=valeur` écrit la valeur en clair : dans ta
+  configuration locale (`~/.claude.json`) par défaut, mais **dans `.mcp.json`, donc dans le dépôt**,
+  avec `--scope project`. Avec cette option, ne passe jamais de valeur, seulement `${VARIABLE}`.
 - Donne au jeton **le minimum de droits** (lecture seule si possible) et une date d'expiration.
 - N'installe que des serveurs MCP de sources que tu connais : un serveur MCP exécute du code chez toi.
 

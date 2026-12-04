@@ -23,8 +23,11 @@ Puis installe gitleaks comme décrit au [guide 4](04-secrets.md) **avant le prem
 - **Une branche par sujet** : `git switch -c ajout-recherche`. `main` reste toujours fonctionnel.
 - **Des petits commits** qui font une chose chacun. Le skill
   [message-de-commit](../modeles/skills/message-de-commit/SKILL.md) écrit les messages pour toi.
-- **Annuler** : `git restore <fichier>` annule les modifications non commitées d'un fichier ;
-  `git switch main` abandonne une branche ratée.
+- **Annuler** : `git restore <fichier>` annule les modifications non commitées d'un fichier, **sans
+  retour possible** : regarde d'abord `git diff <fichier>`.
+- **Abandonner une branche ratée** : commite ou annule d'abord ce qui est en cours (`git status`
+  doit être propre), puis `git switch main`. La branche existe toujours ; la supprimer avec
+  `git branch -D <branche>` est définitif.
 
 ## Pousser sur GitHub
 
@@ -46,7 +49,10 @@ partie `.pub`.
 
 ### Créer le dépôt
 
-**Privé par défaut.** Tu le rendras public quand tu l'auras décidé, après un scan gitleaks.
+**Toujours privé par défaut**, même pour un projet que tu comptes partager. Un dépôt public est lu
+par des robots qui cherchent des clés dans les minutes qui suivent chaque push. Le rendre public est
+une décision à part, prise après un scan gitleaks (plus bas). Le CLAUDE.md du kit interdit à Claude
+de créer un dépôt public ou de changer la visibilité de lui-même.
 
 ```bash
 gh repo create mon-projet --private --source=. --push
@@ -83,5 +89,6 @@ raisonnables :
 ## Protéger `main` (optionnel, utile à plusieurs)
 
 Dans GitHub : Settings > Branches > Add rule sur `main`, cocher "Require a pull request before
-merging" et "Require status checks" avec le job gitleaks. Plus personne ne pousse directement sur
-`main`, Claude compris.
+merging" et "Require status checks" avec le job gitleaks. Coche aussi "Do not allow bypassing the
+above settings" : sans elle, la règle ne s'applique pas aux administrateurs, donc ni à toi ni à un
+Claude qui pousse avec ton compte.

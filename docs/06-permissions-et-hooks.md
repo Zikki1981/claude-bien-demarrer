@@ -32,8 +32,13 @@ Si tu en as déjà un, ne l'écrase pas : demande à Claude "fusionne modeles/se
 ### Principe
 
 - Commence strict. Quand une demande revient vingt fois et qu'elle est sans risque, ajoute-la à `allow`.
-- Ce qui lit est sûr ; ce qui écrit, supprime, publie ou paie se demande.
+- Ce qui écrit, supprime, publie ou paie se demande toujours.
+- Lire n'est pas sans risque pour autant : une lecture peut exposer un secret ou des données
+  personnelles, ou faire entrer une injection de prompt (voir [guide 7](07-methode.md)). Autorise la
+  lecture du projet, pas de tout ton disque.
 - Les chemins sensibles (`.env`, `~/.ssh`, `~/.aws`) sont en `deny`.
+- Une règle `deny` sur une commande shell se contourne facilement (autre ordre des options, autre
+  outil). Pour une commande vraiment dangereuse, préfère `ask` : tu vois toujours la commande exacte.
 
 ## Les hooks
 
@@ -42,14 +47,23 @@ outil, après un outil, à la fin d'une réponse... Contrairement à une consign
 hook ne s'oublie pas : c'est le programme qui l'applique, pas le modèle.
 
 Le hook fourni, [bloque-secrets.sh](../modeles/hooks/bloque-secrets.sh), tourne **avant** chaque
-lecture, écriture ou commande shell. Il refuse :
+lecture, recherche, écriture ou commande shell. Il refuse :
 
-- de lire un fichier sensible (`.env`, clés privées, `credentials`...) ;
-- une commande shell qui touche un `.env` ;
-- d'écrire dans un fichier un texte qui ressemble à une clé (GitHub, OpenAI, Anthropic, AWS, Slack,
-  clé privée).
+- de lire ou fouiller un fichier sensible (`.env`, clés privées, `credentials`, dossier `secrets/`...) ;
+- une commande shell qui touche un `.env` ou une clé privée, ou qui affiche toutes les variables
+  d'environnement (`env`, `printenv`) ;
+- d'écrire un texte qui ressemble à une clé (GitHub, OpenAI, Anthropic, AWS, Stripe, Slack, Google,
+  clé privée) ou à une adresse de base de données avec mot de passe.
 
 Quand il refuse, il sort avec le code 2 et explique pourquoi : Claude lit le message et change d'approche.
+
+**Ce que le hook n'est pas.** C'est un ralentisseur contre les erreurs, pas une barrière. Une
+commande déguisée (nom de fichier construit, script Python) passe. Ta vraie protection reste :
+les secrets dans un gestionnaire ou hors du projet, des jetons à droits limités, et gitleaks.
+
+**Faux positifs.** Il bloque parfois une commande innocente, par exemple
+`docker compose --env-file .env up`. Lance-la toi-même : dans Claude Code, une ligne qui commence
+par `!` s'exécute directement comme commande shell, sans passer par le hook.
 
 ### L'installer
 
@@ -60,17 +74,23 @@ Quand il refuse, il sort avec le code 2 et explique pourquoi : Claude lit le mes
 "hooks": {
   "PreToolUse": [
     {
-      "matcher": "Read|Edit|Write|Bash",
+      "matcher": "Read|Edit|MultiEdit|Write|NotebookEdit|Grep|Bash",
       "hooks": [{ "type": "command", "command": "$HOME/.claude/hooks/bloque-secrets.sh" }]
     }
   ]
 }
 ```
 
-Il a besoin de `jq` (`brew install jq`). Pour vérifier qu'il marche :
+Il a besoin de `jq` (`brew install jq`). Sans `jq`, il bloque tout par prudence : Claude ne peut
+plus rien lire ni lancer tant que `jq` n'est pas installé.
+
+Si le script déclaré est absent (settings.json copié sans lancer l'installeur), Claude Code signale
+une erreur de hook mais **ne bloque rien** : rien n'est protégé. Lance donc bien `./installer.sh`.
+
+Pour vérifier que le hook installé marche :
 
 ```bash
-./tests/test-bloque-secrets.sh
+./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
 ```
 
 ### D'autres hooks utiles

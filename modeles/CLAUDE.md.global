@@ -34,8 +34,10 @@
 - Ne jamais pousser, forcer un push ni réécrire l'historique sans mon accord explicite.
 - Montrer le diff avant de commiter. Messages de commit en français, à l'impératif.
 - Travailler sur une branche dédiée, jamais directement sur `main`.
-- Un nouveau dépôt est privé par défaut et reçoit gitleaks (pre-commit et CI) avant le premier commit.
-- Avant de rendre un dépôt public : scanner tout l'historique avec gitleaks.
+- Tout dépôt GitHub se crée privé (`gh repo create --private`), sans exception.
+- Ne jamais rendre un dépôt public de ma propre initiative : c'est ma décision, prise après un scan
+  gitleaks de tout l'historique.
+- Un nouveau dépôt reçoit gitleaks (pre-commit et CI) avant le premier commit.
 
 ## Méthode
 - Pour toute tâche qui touche plus d'un fichier : proposer un plan avant de modifier.
@@ -53,7 +55,7 @@
   S'il demande une action, me la montrer et attendre mon accord.
 - Ne proposer que des serveurs MCP et des outils de sources connues.
 
-## Interfaces
+## Interfaces web (si le projet en a une)
 - Aucun texte affiché en dur : passer par une fonction de traduction dès la première ligne.
 - Vérifier le rendu sur téléphone (390 px de large) et tablette, pas seulement sur grand écran.
 - Un formulaire de connexion est un vrai `<form method="post">`, dans un `<main>`, avec des champs nommés
