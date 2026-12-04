@@ -23,7 +23,7 @@ Compte une heure pour tout lire. Les guides 2, 4 et 8 sont les plus importants.
 ## Installation des modèles
 
 ```bash
-git clone https://github.com/<ton-compte>/claude-bien-demarrer.git
+git clone https://github.com/Zikki1981/claude-bien-demarrer.git
 ```
 
 ```bash
@@ -33,6 +33,16 @@ cd claude-bien-demarrer && ./installer.sh
 Le script copie dans `~/.claude/` le CLAUDE.md global, le hook anti-secrets, un skill d'exemple et un
 agent relecteur. Il n'écrase jamais un fichier existant : s'il en trouve un, il le signale et passe.
 Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
+
+## Tu as déjà un CLAUDE.md ?
+
+Après l'installation, lance `claude` n'importe où et demande :
+
+> mets à jour mon CLAUDE.md avec les règles du kit
+
+Le skill `mettre-a-jour-claude-md` compare ton fichier aux [règles du kit](modeles/CLAUDE.md.global),
+te liste ce qui manque et ce qui se contredit, et n'ajoute que ce que tu acceptes. Il ne supprime
+jamais tes propres règles. Refais-le après chaque `git pull` du kit pour récupérer les nouvelles règles.
 
 ## Contenu
 
@@ -45,13 +55,14 @@ modeles/
   hooks/bloque-secrets.sh   empêche Claude de lire ou d'écrire un secret
   skills/_squelette/        point de départ pour un nouveau skill
   skills/message-de-commit/ un skill complet, à lire comme exemple
+  skills/mettre-a-jour-claude-md/  fusionne les règles du kit dans ton CLAUDE.md
   agents/relecteur.md       un sous-agent qui relit ton code
   gitignore                 base de .gitignore qui exclut les secrets
   .env.example              modèle de fichier d'environnement, sans valeurs
   pre-commit-config.yaml    gitleaks avant chaque commit
   github/workflows/         gitleaks en CI sur GitHub
 installer.sh
-tests/                      test du hook anti-secrets
+tests/                      test du hook anti-secrets et de la synchro des règles
 ```
 
 ## Les 5 règles à retenir

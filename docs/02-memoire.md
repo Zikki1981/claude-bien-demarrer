@@ -46,6 +46,9 @@ Quand Claude refait la même erreur deux fois, ne le corrige pas seulement dans 
 dis-lui « ajoute cette règle au CLAUDE.md du projet ». La correction survit alors à la session.
 Relis le fichier de temps en temps et supprime ce qui n'est plus vrai.
 
+Pour récupérer les règles du kit dans ton propre CLAUDE.md sans perdre les tiennes, demande
+"mets à jour mon CLAUDE.md avec les règles du kit" (skill `mettre-a-jour-claude-md`).
+
 On peut découper un gros CLAUDE.md : la syntaxe `@docs/conventions.md` à l'intérieur importe un
 autre fichier.
 
