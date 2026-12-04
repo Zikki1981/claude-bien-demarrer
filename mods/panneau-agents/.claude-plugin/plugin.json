@@ -1,0 +1,28 @@
+{
+  "name": "savvy-progress",
+  "version": "1.2.0",
+  "description": "Barre de progression et panneau des sous-agents (/agents-info) : agents en cours, terminés et prévus, avec modèle, progression, contexte, coût estimé et durée. Copie de savvy-progress 1.2.0 (johnnyvizz, licence MIT) avec traductions FR/NL/EN/RU et gardes d erreur.",
+  "author": {
+    "name": "johnnyvizz",
+    "url": "https://github.com/johnnyvizz"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Panel language",
+      "description": "auto follows Claude Code's language setting, then the system locale",
+      "default": "fr",
+      "options": [
+        "auto",
+        "fr",
+        "nl",
+        "en",
+        "ru"
+      ]
+    }
+  },
+  "homepage": "https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress",
+  "repository": "https://github.com/johnnyvizz/claude-kit",
+  "license": "MIT"
+}

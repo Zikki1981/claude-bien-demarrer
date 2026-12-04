@@ -37,8 +37,8 @@ git clone https://github.com/Zikki1981/claude-bien-demarrer.git
 cd claude-bien-demarrer && ./installer.sh
 ```
 
-Le script copie dans `~/.claude/` le CLAUDE.md global, trois hooks de protection, deux mods
-(masque-secrets, reponse-courte), deux skills et trois agents (relecteur, chercheur, exécutant). Il n'écrase jamais tes fichiers personnels
+Le script copie dans `~/.claude/` le CLAUDE.md global, trois hooks de protection, trois mods
+(masque-secrets, reponse-courte, panneau-agents), deux skills et trois agents (relecteur, chercheur, exécutant). Il n'écrase jamais tes fichiers personnels
 (CLAUDE.md, skill et agents d'exemple). Les fichiers propres au kit (hooks, mod, skill de mise à jour)
 sont mis à jour à chaque lancement ; si tu les avais modifiés, l'ancienne version est gardée à côté.
 Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
@@ -76,6 +76,7 @@ modeles/
   github/workflows/         gitleaks en CI sur GitHub
 mods/masque-secrets/        (app de bureau) masque les secrets dans tout ce que Claude lit
 mods/reponse-courte/        (app de bureau) réponses courtes, moins de lecture et moins d'usage
+mods/panneau-agents/        (app de bureau) panneau des sous-agents : modèle, progression, coût estimé
 installer.sh
 tests/                      tests des hooks et de la synchro des règles
 ```

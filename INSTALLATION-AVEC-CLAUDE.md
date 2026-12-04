@@ -40,7 +40,7 @@ Règles pour toute l'installation :
    réglages, montre-moi le diff et attends mon accord avant d'écrire.
 6. Vérifie les hooks installés : ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
    puis ./tests/test-gardes.sh ~/.claude/hooks
-   Si j'utilise l'app de bureau Claude, propose d'activer les mods masque-secrets et reponse-courte comme l'explique
+   Si j'utilise l'app de bureau Claude, propose d'activer les mods masque-secrets, reponse-courte et panneau-agents comme l'explique
    docs/06-permissions-et-hooks.md : montre-moi le changement de ~/.claude/settings.json et
    attends mon accord.
 7. CLAUDE.md : si j'avais déjà un ~/.claude/CLAUDE.md, utilise le skill mettre-a-jour-claude-md pour

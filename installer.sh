@@ -46,7 +46,7 @@ for hook in bloque-secrets garde-git garde-notes; do
   chmod +x "$cible/hooks/$hook.sh"
 done
 mettre_a_jour "$ici/modeles/skills/mettre-a-jour-claude-md" "$cible/skills/mettre-a-jour-claude-md"
-for mod in masque-secrets reponse-courte; do
+for mod in masque-secrets reponse-courte panneau-agents; do
   mettre_a_jour "$ici/mods/$mod" "$cible/mods/$mod"
 done
 
@@ -62,7 +62,7 @@ Reste à faire :
      (settings.json n'est pas copié automatiquement pour ne rien écraser).
   3. Activer les mods (app de bureau) : dans ~/.claude/settings.json, section "env",
      mettre dans CLAUDE_CODE_PLUGIN_DIRS les chemins voulus, séparés par ":" :
-       $cible/mods/masque-secrets:$cible/mods/reponse-courte
+       $cible/mods/masque-secrets:$cible/mods/reponse-courte:$cible/mods/panneau-agents
   4. Vérifier les hooks installés :
        ./tests/test-bloque-secrets.sh ~/.claude/hooks/bloque-secrets.sh
        ./tests/test-gardes.sh ~/.claude/hooks

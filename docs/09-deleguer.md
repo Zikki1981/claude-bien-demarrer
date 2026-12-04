@@ -90,6 +90,8 @@ réfléchis-y d'abord avec le gros modèle.
   les réponses à 15 lignes sans détail technique non demandé. Voir le [guide 6](06-permissions-et-hooks.md).
 - **Les recherches longues en sous-agent Haiku** : ta conversation ne reçoit que la conclusion, pas
   les dizaines de fichiers lus.
+- **Regarder ce que coûte chaque agent** : le mod [panneau-agents](../mods/panneau-agents) (app de
+  bureau) affiche modèle, contexte et coût estimé de chaque sous-agent.
 - **Des fichiers plutôt que des collages** : donne le chemin d'un log, pas ses 5 000 lignes.
 
 ## Les pièges

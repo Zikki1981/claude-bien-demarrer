@@ -138,14 +138,30 @@ Le mod [reponse-courte](../mods/reponse-courte) rappelle à Claude, à chaque me
 notification et Claude reçoit un rappel au message suivant. Moins à lire pour toi, moins de jetons
 consommés (voir [guide 9](09-deleguer.md)).
 
-La limite et la langue se changent en haut de `hooks/i18n.ts` (`LIMIT`, `LANG`). Pour activer les
-deux mods, sépare les chemins par `:` :
+La limite et la langue se changent en haut de `hooks/i18n.ts` (`LIMIT`, `LANG`).
+
+## Le mod panneau-agents (app de bureau)
+
+Le mod [panneau-agents](../mods/panneau-agents) affiche une barre de progression au-dessus de la
+saisie et un panneau des sous-agents (`/agents-info`) : ceux qui tournent, ceux qui ont fini, avec
+leur modèle, leur progression, leur contexte, un **coût estimé** et la durée. C'est le meilleur
+moyen de voir si tu délègues au bon modèle (voir [guide 9](09-deleguer.md)). Le coût est une
+estimation à partir des jetons, pas une facture.
+
+Il vient de [savvy-progress](https://github.com/johnnyvizz/claude-kit) (johnnyvizz, licence MIT),
+avec des traductions et des gardes d'erreur en plus.
+
+## Activer les mods
+
+Ajoute les chemins des mods voulus, séparés par `:`, à `CLAUDE_CODE_PLUGIN_DIRS` :
 
 ```json
 "env": {
-  "CLAUDE_CODE_PLUGIN_DIRS": "/Users/<toi>/.claude/mods/masque-secrets:/Users/<toi>/.claude/mods/reponse-courte"
+  "CLAUDE_CODE_PLUGIN_DIRS": "/Users/<toi>/.claude/mods/masque-secrets:/Users/<toi>/.claude/mods/reponse-courte:/Users/<toi>/.claude/mods/panneau-agents"
 }
 ```
+
+Puis relance l'app.
 
 ### D'autres hooks utiles
 
