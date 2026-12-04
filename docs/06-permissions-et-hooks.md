@@ -131,6 +131,22 @@ variable `CLAUDE_CODE_PLUGIN_DIRS` de la section `env` de `~/.claude/settings.js
 Puis relance l'app. Quand il masque quelque chose, une notification "un secret a été masqué"
 s'affiche.
 
+## Le mod reponse-courte (app de bureau)
+
+Le mod [reponse-courte](../mods/reponse-courte) rappelle à Claude, à chaque message, de répondre en
+15 lignes au plus, sans détail technique non demandé. Si une réponse dépasse, tu vois une
+notification et Claude reçoit un rappel au message suivant. Moins à lire pour toi, moins de jetons
+consommés (voir [guide 9](09-deleguer.md)).
+
+La limite et la langue se changent en haut de `hooks/i18n.ts` (`LIMIT`, `LANG`). Pour activer les
+deux mods, sépare les chemins par `:` :
+
+```json
+"env": {
+  "CLAUDE_CODE_PLUGIN_DIRS": "/Users/<toi>/.claude/mods/masque-secrets:/Users/<toi>/.claude/mods/reponse-courte"
+}
+```
+
 ### D'autres hooks utiles
 
 - Formater le code après chaque modification (`PostToolUse` sur `Edit|Write`, qui lance prettier ou black).

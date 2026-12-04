@@ -82,6 +82,16 @@ réfléchis-y d'abord avec le gros modèle.
 - **La relecture finale** : le rapport d'un sous-agent est affirmé avec la même assurance qu'il
   ait réussi ou non. Relis le résultat (le diff, la sortie) avant de le croire.
 
+## Réduire l'usage au quotidien
+
+- **Le bon modèle et le bon effort** pour chaque tâche (tableau plus haut) : c'est le premier levier.
+- **`/clear` entre deux sujets** : chaque message renvoie tout le contexte, un contexte vide coûte moins.
+- **Des réponses courtes** : le mod [reponse-courte](../mods/reponse-courte) (app de bureau) limite
+  les réponses à 15 lignes sans détail technique non demandé. Voir le [guide 6](06-permissions-et-hooks.md).
+- **Les recherches longues en sous-agent Haiku** : ta conversation ne reçoit que la conclusion, pas
+  les dizaines de fichiers lus.
+- **Des fichiers plutôt que des collages** : donne le chemin d'un log, pas ses 5 000 lignes.
+
 ## Les pièges
 
 - **Déléguer pour déléguer** : trois lectures de fichier vont plus vite à faire soi-même qu'à briefer.

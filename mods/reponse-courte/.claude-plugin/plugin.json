@@ -1,0 +1,1 @@
+{ "name": "reponse-courte", "version": "0.1.0", "description": "Rappelle au modèle la règle des réponses courtes et non techniques, et signale toute réponse trop longue", "types": "./types/index.d.ts" }
