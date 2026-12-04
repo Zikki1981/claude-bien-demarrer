@@ -1,0 +1,27 @@
+# <Nom du projet>
+
+<!-- À placer à la racine du projet. Commencer par /init, puis compléter avec ce modèle. -->
+
+## En une phrase
+<Ce que fait le projet, pour qui.>
+
+## Commandes
+- Installer : `<npm install>`
+- Lancer en local : `<npm run dev>`
+- Tests : `<npm test>`
+- Lint et format : `<npm run lint>`
+
+## Configuration
+- Les variables nécessaires sont listées dans `.env.example` (noms seulement).
+- `.env` contient les valeurs réelles : ne jamais le lire ni le modifier.
+
+## Conventions
+- <Ex. : composants dans `src/components/`, un fichier par composant.>
+- <Ex. : toute requête à la base passe par `src/db/`.>
+
+## Pièges connus
+- <Ex. : l'API de paiement en mode test répond lentement, prévoir 30 s de délai.>
+- <Ex. : ne jamais modifier les fichiers de `migrations/` déjà appliqués.>
+
+## Décisions
+- Les décisions d'architecture sont dans `docs/decisions.md`. Les lire avant d'en proposer une nouvelle.

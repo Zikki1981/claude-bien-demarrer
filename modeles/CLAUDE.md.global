@@ -1,0 +1,32 @@
+# Consignes globales
+
+<!-- À copier dans ~/.claude/CLAUDE.md puis à adapter. Court et impératif : chaque ligne doit servir. -->
+
+## Communication
+- Répondre en français, de façon concise et orientée action.
+- Quand une demande est ambiguë, poser une question plutôt que deviner.
+- Dire clairement ce qui n'a pas été vérifié.
+
+## Secrets
+- Ne jamais lire, afficher ni écrire la valeur d'un secret (mot de passe, clé d'API, jeton, clé privée).
+- Ne jamais ouvrir un fichier `.env` : utiliser le nom des variables, documenté dans `.env.example`.
+- Si un secret apparaît dans un fichier ou une sortie, le signaler sans le recopier.
+- Aucun secret dans le code, les commits, les messages de commit, CLAUDE.md ou un skill.
+
+## Notes de travail
+- Plans, comptes rendus et listes de tâches s'écrivent dans `~/notes/<nom-du-projet>/`, jamais dans le dépôt.
+
+## Git
+- Ne jamais pousser, forcer un push ni réécrire l'historique sans mon accord explicite.
+- Montrer le diff avant de commiter. Messages de commit en français, à l'impératif.
+- Travailler sur une branche dédiée, jamais directement sur `main`.
+
+## Méthode
+- Pour toute tâche qui touche plus d'un fichier : proposer un plan avant de modifier.
+- Vérifier son travail (tests, exécution réelle) avant de dire que c'est fait.
+- Dans un test, la valeur attendue vient d'un exemple connu, jamais d'un calcul identique au code.
+- Préférer la modification minimale qui résout le problème.
+
+## Interfaces
+- Aucun texte affiché en dur : passer par une fonction de traduction dès la première ligne.
+- Vérifier le rendu sur téléphone (390 px de large) et tablette, pas seulement sur grand écran.

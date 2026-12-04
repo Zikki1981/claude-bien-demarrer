@@ -1,0 +1,70 @@
+# Bien démarrer avec Claude Code
+
+Un kit pour partir du bon pied avec Claude Code : les bonnes habitudes, des modèles prêts à copier,
+et des garde-fous pour ne jamais laisser fuir un mot de passe ou une clé d'API.
+
+Pas une usine à gaz : de quoi travailler proprement sur des projets perso ou de petite équipe.
+
+## Par où commencer
+
+| Ordre | Guide | Ce que tu y apprends |
+|---|---|---|
+| 1 | [Premiers pas](docs/01-premiers-pas.md) | Installer, lancer, les 10 commandes utiles |
+| 2 | [Mémoire et contexte](docs/02-memoire.md) | CLAUDE.md, mémoire automatique, `/clear` et `/compact` |
+| 3 | [Créer un skill](docs/03-skills.md) | Écrire un skill qui se déclenche au bon moment |
+| 4 | [Secrets](docs/04-secrets.md) | Où ranger les clés, comment empêcher Claude de les lire, gitleaks |
+| 5 | [Git et GitHub](docs/05-git-et-github.md) | Dépôt privé, branches, pousser sans risque |
+| 6 | [Permissions et hooks](docs/06-permissions-et-hooks.md) | Ce que Claude a le droit de faire seul |
+| 7 | [Méthode de travail](docs/07-methode.md) | Plan avant code, petits pas, vérifier |
+| 8 | [Leçons apprises à la dure](docs/08-lecons.md) | Les erreurs qui coûtent des semaines, pour ne pas les refaire |
+
+Compte une heure pour tout lire. Les guides 2, 4 et 8 sont les plus importants.
+
+## Installation des modèles
+
+```bash
+git clone https://github.com/<ton-compte>/claude-bien-demarrer.git
+```
+
+```bash
+cd claude-bien-demarrer && ./installer.sh
+```
+
+Le script copie dans `~/.claude/` le CLAUDE.md global, le hook anti-secrets, un skill d'exemple et un
+agent relecteur. Il n'écrase jamais un fichier existant : s'il en trouve un, il le signale et passe.
+Il n'installe pas `settings.json` à ta place : la marche à suivre est dans le [guide 6](docs/06-permissions-et-hooks.md).
+
+## Contenu
+
+```
+docs/                       les guides
+modeles/
+  CLAUDE.md.global          consignes valables pour tous tes projets (~/.claude/CLAUDE.md)
+  CLAUDE.md.projet          à mettre à la racine d'un projet
+  settings.json             permissions et hook conseillés
+  hooks/bloque-secrets.sh   empêche Claude de lire ou d'écrire un secret
+  skills/_squelette/        point de départ pour un nouveau skill
+  skills/message-de-commit/ un skill complet, à lire comme exemple
+  agents/relecteur.md       un sous-agent qui relit ton code
+  gitignore                 base de .gitignore qui exclut les secrets
+  .env.example              modèle de fichier d'environnement, sans valeurs
+  pre-commit-config.yaml    gitleaks avant chaque commit
+  github/workflows/         gitleaks en CI sur GitHub
+installer.sh
+tests/                      test du hook anti-secrets
+```
+
+## Les 5 règles à retenir
+
+1. **Un secret ne s'écrit jamais dans le chat**, ni dans le code, ni dans CLAUDE.md, ni dans un skill.
+2. **Demande un plan avant le code** dès que la tâche touche plus d'un fichier.
+3. **Relis le diff** avant chaque commit. Claude se trompe avec assurance.
+4. **Une tâche, une conversation.** `/clear` entre deux sujets.
+5. **Ce que Claude doit retenir s'écrit dans CLAUDE.md**, pas dans la conversation.
+
+## Documentation officielle
+
+- Claude Code : https://docs.anthropic.com/en/docs/claude-code/overview
+- Skills : https://docs.anthropic.com/en/docs/claude-code/skills
+- Réglages et permissions : https://docs.anthropic.com/en/docs/claude-code/settings
+- Hooks : https://docs.anthropic.com/en/docs/claude-code/hooks

@@ -1,0 +1,44 @@
+# Secrets : ne jamais commiter
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets/
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Notes de travail (à ranger hors du dépôt de toute façon)
+tasks/
+notes/
+*.handoff.md
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dépendances et constructions
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Journaux et bases locales
+*.log
+*.sqlite
+*.db
+*.dump

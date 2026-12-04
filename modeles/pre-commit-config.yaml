@@ -1,0 +1,7 @@
+# À copier à la racine du projet sous le nom .pre-commit-config.yaml, puis : pre-commit install
+# gitleaks refuse tout commit qui contient un secret.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
